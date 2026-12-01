@@ -1,13 +1,18 @@
-FROM richarvey/nginx-php-fpm:3.1.6
+FROM serversideup/php:8.4-fpm-nginx
 
-COPY . /var/www/html
+USER root
+WORKDIR /var/www/html
 
-ENV WEBROOT=/var/www/html/public
-ENV PHP_ERRORS_STDERR=1
-ENV RUN_SCRIPTS=1
-ENV SKIP_COMPOSER=0
-ENV REAL_IP_HEADER=1
+COPY . .
 
-RUN mkdir -p /tmp/unikonet_uploads storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \
+RUN composer install --no-dev --optimize-autoloader --no-interaction \
+    && mkdir -p /tmp/unikonet_uploads storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \
     && chown -R www-data:www-data /var/www/html /tmp/unikonet_uploads \
     && chmod -R 775 storage bootstrap/cache /tmp/unikonet_uploads
+
+ENV SSL_MODE=off
+ENV PHP_OPCACHE_ENABLE=1
+ENV AUTORUN_ENABLED=true
+ENV AUTORUN_LARAVEL_MIGRATION=true
+
+USER www-data
