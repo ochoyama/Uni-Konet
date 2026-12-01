@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/database/*.sqlite*
+*.log
+.DS_Store
+Thumbs.db
