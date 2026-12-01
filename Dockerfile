@@ -13,6 +13,6 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
 ENV SSL_MODE=off
 ENV PHP_OPCACHE_ENABLE=1
 ENV AUTORUN_ENABLED=true
-ENV AUTORUN_LARAVEL_MIGRATION=true
+ENV AUTORUN_LARAVEL_MIGRATION=false
 
 USER www-data
