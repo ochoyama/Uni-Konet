@@ -5,6 +5,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\AdminController;
 
 Route::get('/media/{path}', function (string $path) {
     abort_unless(Storage::disk('uploads')->exists($path), 404);
@@ -47,6 +48,11 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [CampusController::class, 'profile'])->name('profile');
     Route::patch('/profile', [CampusController::class, 'updateProfile'])->name('profile.update');
+});
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::delete('/posts/{post}', [AdminController::class, 'destroyPost'])->name('posts.destroy');
 });
 
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');

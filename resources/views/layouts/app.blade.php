@@ -23,6 +23,9 @@
                 <a href="{{ route('home', ['type' => 'business_post']) }}" class="nav-link {{ request('type') === 'business_post' ? 'active' : '' }}">Business &amp; Market</a>
 
                 @auth
+                    @if (auth()->user()->is_admin)
+                     <a href="{{ route('admin.index') }}">Admin</a>
+                 @endif
                     <a href="{{ route('posts.create') }}" class="btn btn-coral btn-sm">+ Create Post</a>
                     <a href="{{ route('profile') }}" class="nav-link {{ request()->routeIs('profile') ? 'active' : '' }}">Profile</a>
                     <form action="{{ route('logout') }}" method="POST" class="inline-form">
