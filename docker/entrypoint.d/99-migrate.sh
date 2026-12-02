@@ -2,4 +2,6 @@
 set -e
 
 php artisan migrate --force
-php artisan tinker --execute="\App\Models\User::where('email', 'adolemichael001@example.com')->update(['is_admin' => true]);"
+if [ -n "$ADMIN_EMAIL" ]; then
+    php artisan tinker --execute="\App\Models\User::where('email', getenv('ADMIN_EMAIL'))->update(['is_admin' => true]);"
+fi
