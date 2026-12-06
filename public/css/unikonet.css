@@ -957,3 +957,190 @@ textarea.form-control {
     color: #1e293b;
     font-weight: 700;
 }
+
+/* ==========================================================================
+   Uni Konet — Admin Dashboard & Table Styling
+   ========================================================================== */
+
+.admin-page {
+    max-width: 1160px;
+    margin: 2rem auto;
+    padding: 0 1.25rem 3rem;
+}
+
+.admin-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-header h1 {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.admin-header p {
+    margin: 0.25rem 0 0;
+    font-size: 0.925rem;
+    color: #64748b;
+}
+
+/* Stat Cards Row */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.admin-stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.15rem 1.35rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.admin-stat-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    margin-bottom: 0.35rem;
+}
+
+.admin-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.15;
+}
+
+/* Table Sections */
+.admin-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.admin-section-title {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 0.92rem;
+    text-align: left;
+}
+
+.admin-table thead th {
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.admin-table tbody td {
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Badges & Action Buttons */
+.admin-badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.admin-badge--admin {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.admin-badge--category {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.admin-btn-delete {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.admin-btn-delete:hover {
+    background-color: #b91c1c;
+}
+
+.admin-empty {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: #64748b;
+    font-size: 0.92rem;
+}
+
+/* Pagination Wrapper */
+.admin-pagination {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+    .admin-page {
+        margin: 1.25rem auto;
+        padding: 0 0.85rem 2.5rem;
+    }
+
+    .admin-section {
+        padding: 1rem;
+    }
+}
