@@ -1,0 +1,23 @@
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span><strong>UniKonet</strong> — Simple Campus Lost &amp; Found and Student Business Board</span>
+            <span>connecting students accross university community</span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const btn = document.getElementById('hamburgerBtn');
+            const menu = document.getElementById('navMenu');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', function () {
+                const isOpen = menu.classList.toggle('is-open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        });
+    </script>
+</body>
+</html>

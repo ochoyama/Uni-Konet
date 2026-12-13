@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Uni Konet' %> — Campus Board</title>
+    <meta name="description" content="Simple Campus Lost & Found and Student Business Board">
+    <meta property="og:title" content="Uni Konet">
+    <meta property="og:description" content="Simple Campus Lost & Found and Student Business Board">
+    <link rel="stylesheet" href="/css/unikonet.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="/" class="brand">Uni<span>Konet</span></a>
+
+            <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navMenu">
+                <a href="/" class="nav-link <%= currentPath === '/' && !query.type ? 'active' : '' %>">Home</a>
+                <a href="/?type=found_item" class="nav-link <%= query.type === 'found_item' ? 'active' : '' %>">Lost &amp; Found</a>
+                <a href="/?type=business_post" class="nav-link <%= query.type === 'business_post' ? 'active' : '' %>">Business &amp; Market</a>
+
+                <% if (authUser) { %>
+                    <% if (authUser.is_admin) { %>
+                        <a href="/admin" class="nav-link <%= currentPath === '/admin' ? 'active' : '' %>">Admin</a>
+                    <% } %>
+                    <a href="/posts/create" class="btn btn-coral btn-sm">+ Create Post</a>
+                    <a href="/profile" class="nav-link <%= currentPath === '/profile' ? 'active' : '' %>">Profile</a>
+                    <form action="/logout" method="POST" class="inline-form">
+                        <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+                    </form>
+                <% } else { %>
+                    <a href="/login" class="btn btn-outline btn-sm">Login</a>
+                    <a href="/register" class="btn btn-primary btn-sm">Sign Up</a>
+                <% } %>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <div class="container">
+            <% if (status) { %>
+                <div class="alert alert-success"><%= status %></div>
+            <% } %>
+
+            <% if (allErrors && allErrors.length > 0) { %>
+                <div class="alert alert-error">
+                    <ul class="alert-list">
+                        <% for (const error of allErrors) { %>
+                            <li><%= error %></li>
+                        <% } %>
+                    </ul>
+                </div>
+            <% } %>

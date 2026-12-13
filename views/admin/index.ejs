@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Uni Konet</title>
+    <link rel="stylesheet" href="/css/unikonet.css">
+</head>
+<body>
+    <div class="admin-page">
+        <header class="admin-header">
+            <div>
+                <h1>Uni Konet Admin</h1>
+                <p>Manage campus posts and registered users</p>
+            </div>
+            <a href="/" class="btn btn-outline btn-sm">&larr; Back to Feed</a>
+        </header>
+
+        <% if (status) { %>
+            <div class="alert alert-success"><%= status %></div>
+        <% } %>
+
+        <section class="admin-stats">
+            <div class="admin-stat-card">
+                <span class="admin-stat-label">Total Users</span>
+                <span class="admin-stat-value"><%= stats.users_count %></span>
+            </div>
+            <div class="admin-stat-card">
+                <span class="admin-stat-label">Total Posts</span>
+                <span class="admin-stat-value"><%= stats.posts_count %></span>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h2 class="admin-section-title">Recent Posts</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Created</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (posts && posts.length > 0) { %>
+                            <% for (const post of posts) { %>
+                                <tr>
+                                    <td><a href="/posts/<%= post.id %>"><%= post.title %></a></td>
+                                    <td><span class="admin-badge admin-badge--category"><%= post.type === 'found_item' ? 'Lost & Found' : 'Business / Market' %></span></td>
+                                    <td><%= post.location || '—' %></td>
+                                    <td><%= diffForHumans(post.created_at) %></td>
+                                    <td>
+                                        <form method="POST" action="/admin/posts/<%= post.id %>">
+                                            <input type="hidden" name="_method" value="DELETE">
+                                            <button type="submit" class="admin-btn-delete">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% } %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="5" class="admin-empty">No posts yet.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h2 class="admin-section-title">Registered Users</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Admin</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (users && users.length > 0) { %>
+                            <% for (const user of users) { %>
+                                <tr>
+                                    <td><%= user.name %></td>
+                                    <td><%= user.email %></td>
+                                    <td>
+                                        <span class="admin-badge <%= user.is_admin ? 'admin-badge--admin' : '' %>">
+                                            <%= user.is_admin ? 'Yes' : 'No' %>
+                                        </span>
+                                    </td>
+                                    <td><%= diffForHumans(user.created_at) %></td>
+                                </tr>
+                            <% } %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="4" class="admin-empty">No users yet.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
